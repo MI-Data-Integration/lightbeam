@@ -97,7 +97,7 @@ class Fetcher:
                     elif status not in ['200', '201']:
                         self.logger.warn(f"Unable to load records for {endpoint}... {status} API response.")
                     else:
-                        if response.content_type == "application/json":
+                        if response.content_type == "application/json" or response.content_type.endswith("+json"):
                             values = json.loads(body)
                             if type(values) != list:
                                 self.logger.warn(f"Unable to load records for {endpoint}... API JSON response was not a list of records.")
