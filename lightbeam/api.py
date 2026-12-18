@@ -35,8 +35,10 @@ class EdFiAPI:
         except Exception as e:
             self.logger.critical("could not connect to {0} ({1})".format(self.config["base_url"], str(e)))
         
-        # Data URL doesn't rely on metadata connection
-        self.config["data_url"] = self.get_data_url()
+        # Data URL doesn't rely on metadata connection.
+        # Use the configured value if specified, otherwise construct it from base_url/mode/year.
+        if self.config.get("data_url", "")=="":
+            self.config["data_url"] = self.get_data_url()
 
         # If ALL urls are set in config (probably from source/destination file),
         # then they don't need to be pulled from api metadata, so this section can be skipped.

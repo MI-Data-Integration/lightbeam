@@ -92,6 +92,7 @@ show_stacktrace: True
   * (optional) The `base_url` which serves a JSON object specifying the paths to data endpoints, Swagger, and dependencies. The default is `https://localhost/api` (the address of an Ed-Fi API [running locally in Docker](https://docs.ed-fi.org/reference/docker/)), but the location varies depending on how Ed-Fi is deployed.
   * Most Ed-Fi APIs publish other endpoints they provide in a JSON document at the base URL - `lighbteam` attempts to discover these. If, however, your API does not publish these URLs at the base, or you want to manually override any of them for any reason, you can specify the following:
     * (optional) `oauth_url` (usually [base_url]/oauth/token)
+    * (optional) `data_url` (usually [base_url]/data/v3, with `/year` or `/instance_code/year` appended depending on `mode`) - the base URL to which resource data is sent; if specified, `mode`, `year`, and `instance_code` are not used to build it
     * (optional) `dependencies_url` (usually [base_url]/metadata/data/v3/dependencies)
     * (optional) `descriptors_swagger_url` (usually [base_url]/metadata/data/v3/descriptors/swagger.json)
     * (optional) `resources_swagger_url` (usually [base_url]/metadata/data/v3/resources/swagger.json)

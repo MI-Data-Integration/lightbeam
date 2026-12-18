@@ -26,7 +26,8 @@ class Lightbeam:
         "namespace": "ed-fi",
         "edfi_api": {
             "base_url": "",
-            "oauth_url": "", 
+            "oauth_url": "",
+            "data_url": "",
             "dependencies_url": "",
             "descriptors_swagger_url": "",
             "resources_swagger_url": "",
